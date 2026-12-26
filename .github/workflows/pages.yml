@@ -25,12 +25,16 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir public
-          cp index.html public/
+          curl -fsS --retry 2 --max-time 15 "https://kirill-rublevsky.github.io/faceit.json?run=$GITHUB_RUN_ID" -o previous.json || rm -f previous.json
           cd public
           if ! python3 ../steam.py; then
             echo "::warning::Steam unavailable"
             curl -fsS --max-time 10 https://kirill-rublevsky.github.io/steam.json -o steam.json || echo '{}' > steam.json
           fi
+      - name: Sync FACEIT
+        env:
+          FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
+        run: python3 faceit.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
