@@ -27,9 +27,9 @@ jobs:
           mkdir public
           curl -fsS --retry 2 --max-time 15 "https://kirill-rublevsky.github.io/faceit.json?run=$GITHUB_RUN_ID" -o previous.json
           cd public
+          curl -fsS --max-time 10 "https://kirill-rublevsky.github.io/steam.json?run=$GITHUB_RUN_ID" -o steam.json || echo '{}' > steam.json
           if ! python3 ../steam.py; then
             echo "::warning::Steam unavailable"
-            curl -fsS --max-time 10 https://kirill-rublevsky.github.io/steam.json -o steam.json || echo '{}' > steam.json
           fi
       - name: Public Telegram preview
         working-directory: public

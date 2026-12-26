@@ -222,7 +222,21 @@ body.returning #bolt{display:none}
 @media(max-width:740px){#results{padding:18px}#results h2{font-size:18px}.tabs button{padding:7px 10px}#world article .machine{margin-top:9px;padding:6px 12px}.machine svg{height:34px}.machine i{width:18px;height:18px}#results .match{font-size:13px}#scores{margin-top:10px;padding:10px 14px}}
 
 
-.actor{transition:rotate .18s}.brand{border:0}.brand svg{filter:drop-shadow(0 0 6px var(--timeColor))}#results::backdrop{background:#050613cd;backdrop-filter:blur(8px)}#world.powered #stand:before{opacity:1}</style><canvas hidden id=snowfall aria-hidden=true></canvas><dialog id=midnight aria-labelledby=greetTitle><canvas id=sparks aria-hidden=true></canvas><div id=wishes><b id=greetYear></b><h2 id=greetTitle></h2><p id=greetText></p><strong>— ZEVS</strong><button class=pill id=greetClose></button></div></dialog><div id=land><div class=scene></div><div class=scene></div><div class=scene></div><div class=scene></div></div><div id=skyMood></div><canvas id=air aria-hidden=true></canvas><canvas id=arc aria-hidden=true></canvas><dialog id=results></dialog><div id=home><div id=december hidden><button class=previewWinter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3M2.47 6.5l19.06 11M3.55 10.6l4.12-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.12-1.1M2.47 17.5l19.06-11M3.55 13.4l4.12 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.12 1.1"/></svg></button><span id=nyTitle></span><div role=timer aria-live=off id=nyClock></div><button class=previewWinter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3M2.47 6.5l19.06 11M3.55 10.6l4.12-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.12-1.1M2.47 17.5l19.06-11M3.55 13.4l4.12 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.12 1.1"/></svg></button></div>
+.actor{transition:rotate .18s}.brand{border:0}.brand svg{filter:drop-shadow(0 0 6px var(--timeColor))}#results::backdrop{background:#050613cd;backdrop-filter:blur(8px)}#world.powered #stand:before{opacity:1}#now{margin:16px 0 0;padding:16px 18px;border:1px solid #d5fff336;border-radius:20px;background:linear-gradient(120deg,#10212bee,#0c1022ef);text-shadow:none;max-width:510px}
+#now .nowhead{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:800}
+#now small{font-size:12px;color:#a7c3d1;font-weight:550;display:flex;align-items:center;gap:8px;margin:0}
+.nowgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+#now a,#now #presence{min-width:0;display:grid;gap:5px;font-size:14px;line-height:1.35;overflow-wrap:anywhere;margin:0;padding:0;border:none;background:none;border-radius:0}
+#now a:hover b,#now a:hover span{color:#ffe885}
+#now #presence i{width:8px;height:8px}
+#now #presence small{color:#84f7d8}
+#now .nowgrid a+a small{color:#ffbd83}
+#now .nowgrid span{font-size:12px;color:#c1ceda}
+#now #post{padding-top:11px;border-top:1px solid #fff2}
+#now #post small{color:#83daff}
+#now #post span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:740px){#now{padding:13px}#now .nowhead{font-size:16px}#now small{font-size:11px}#world:has(#now){gap:13px}}
+</style><canvas hidden id=snowfall aria-hidden=true></canvas><dialog id=midnight aria-labelledby=greetTitle><canvas id=sparks aria-hidden=true></canvas><div id=wishes><b id=greetYear></b><h2 id=greetTitle></h2><p id=greetText></p><strong>— ZEVS</strong><button class=pill id=greetClose></button></div></dialog><div id=land><div class=scene></div><div class=scene></div><div class=scene></div><div class=scene></div></div><div id=skyMood></div><canvas id=air aria-hidden=true></canvas><canvas id=arc aria-hidden=true></canvas><dialog id=results></dialog><div id=home><div id=december hidden><button class=previewWinter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3M2.47 6.5l19.06 11M3.55 10.6l4.12-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.12-1.1M2.47 17.5l19.06-11M3.55 13.4l4.12 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.12 1.1"/></svg></button><span id=nyTitle></span><div role=timer aria-live=off id=nyClock></div><button class=previewWinter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3M2.47 6.5l19.06 11M3.55 10.6l4.12-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.12-1.1M2.47 17.5l19.06-11M3.55 13.4l4.12 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.12 1.1"/></svg></button></div>
 <header><button class=brand aria-label="ZEVS"><svg viewBox="0 0 40 40"><path d="M7 3H39L18 28H35L29 36H0L21 11H1Z"/><path fill="#ffe46b" d="M25 24L36 12L32 24Z"/></svg><span><i>Z</i><i>E</i><i>V</i><i>S</i></span></button><nav><button id=sound class=sound><i></i><i></i><i></i><i></i><i></i></button><button id=lang></button><button id=contact class=pill></button></nav></header>
 <h1></h1><main></main><div id=who aria-live=polite></div><footer><button id=left class=arrow>←</button><button id=enter></button><button id=right class=arrow>→</button></footer><div id=dots></div><div id=hint></div><div class=links id=homeLinks></div></div><section hidden id=world></section>
 <dialog id=pop></dialog>
@@ -311,23 +325,35 @@ $('.machine').onclick=e=>{if(!$('.lanterns'))$('#stand').insertAdjacentHTML('bef
 }
 if(i===2){$('.face').insertAdjacentHTML('afterend','<button id=scores>'+t('Матчи и график Elo','Matches & Elo history')+' <span>↗</span></button>');$('#scores').onclick=openStats}
 if(i===3){
-el.insertAdjacentHTML('beforeend','<a id=presence rel="noopener noreferrer" target="_blank" href="https://steamcommunity.com/profiles/76561199309062393/"><i></i><div><b></b><small></small></div>↗</a>')
+const [date,map,score,,,id]=rounds[0]
+el.insertAdjacentHTML('beforeend','<section id="now"><div class="nowhead">'+t('Кирилл сейчас','Kirill now')+'<small></small></div><div class="nowgrid"><a id="presence" href="https://steamcommunity.com/profiles/76561199309062393/"><small><i></i> Steam</small><b></b><span></span></a><a href="https://www.faceit.com/en/cs2/room/'+id+'"><small>FACEIT · CS2</small><b>'+map+' · '+score+'</b><span>'+t('Матч ','Match ')+date.split('-').reverse().join('.')+'</span></a></div><a id="post" href="https://t.me/minizevs"><small>Telegram · @minizevs</small><span></span></a></section>')
+all('#now a').forEach(x=>{x.target='_blank';x.rel='noopener noreferrer'})
 paintStatus()
 }
 }
-let presence={"online": true, "game": "", "at": 1798280031414}
+let presence={at:0},channel={}
 function paintStatus(){
 const a=$('#presence');if(!a)return
 let age=(Date.now()-presence.at)/60000,live=age>=-2&&age<65
+const fmt=(ms,options)=>new Date(ms).toLocaleString(en?'en-GB':'ru-RU',options)
 a.style.setProperty('--dot',live&&presence.online?'#77f9bb':'#afbdc9')
-a.querySelector('b').textContent='Steam · '+(live?(presence.game|| (presence.online?t('В сети','Online'):t('Не в сети','Offline'))):t('Открыть профиль','View profile'))
-a.querySelector('small').textContent=live?t('Проверено ','Checked ')+new Date(presence.at).toLocaleTimeString(en?'en-GB':'ru-RU',{hour:'2-digit',minute:'2-digit'}):t('Статус устарел','Status out of date')
+a.querySelector('b').textContent=live?(presence.game|| (presence.online?t('В сети','Online'):t('Не в сети','Offline'))):t('Открыть Steam','Open Steam')
+$('#now .nowhead small').textContent=live?'Steam · '+fmt(presence.at,{hour:'2-digit',minute:'2-digit'}):''
+a.querySelector('span').textContent=live?(presence.game?t('Сейчас в игре','In game'):presence.lastGame?t('Ранее · ','Earlier · ')+presence.lastGame:t('Профиль ↗','Profile ↗')):t('Статус недоступен','Status unavailable')
+const post=$('#post'),ok=Number.isSafeInteger(channel.id)&&channel.id>0
+post.href='https://t.me/minizevs'+(ok?'/'+channel.id:'')
+post.querySelector('small').textContent='Telegram · @minizevs'+(ok&&Number.isFinite(Date.parse(channel.date))?' · '+fmt(channel.date,{day:'numeric',month:'short'}):'')+' ↗'
+post.querySelector('span').textContent=ok?(channel.text||({photo:t('Открыть фото','View photo'),video:t('Смотреть видео','Watch video'),voice:t('Слушать сообщение','Play voice message'),round:t('Смотреть кружок','Play video message')}[channel.media]||t('Открыть публикацию','View post'))):t('Открыть канал','Open channel')
 }
 async function refreshSteam(){
-if(location.protocol==='https:'&&!document.hidden)try{const r=await fetch('./steam.json',{cache:'no-store'});if(r.ok){let v=await r.json();if(v.at>presence.at&&typeof v.online==='boolean')presence=v}}catch{}
+if(location.protocol==='https:'&&!document.hidden&&$('#now'))await Promise.all(['steam','channel'].map(async name=>{
+try{const r=await fetch('./'+name+'.json',{cache:'no-store'});if(r.ok){let v=await r.json();if(name==='channel')channel=v;else if(v.at>presence.at&&typeof v.online==='boolean')presence=v;paintStatus()}}catch{}
+}))
 paintStatus()
 }
 setInterval(refreshSteam,300000)
+document.addEventListener('visibilitychange',refreshSteam)
+
 
 
 function extras(i){

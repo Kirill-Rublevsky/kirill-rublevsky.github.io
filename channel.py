@@ -17,6 +17,9 @@ class Channel(HTMLParser):
             self.depth = 0
         if not self.posts:
             return
+        for marker, kind in [("message_video_wrap","video"),("message_photo_wrap","photo"),("message_voice","voice"),("message_roundvideo","round")]:
+            if marker in a.get("class",""):
+                self.posts[-1].setdefault("media",kind)
         if tag == "time" and a.get("datetime"):
             self.posts[-1]["date"] = a["datetime"]
         if tag == "div" and (self.depth or "tgme_widget_message_text" in a.get("class","").split()):
