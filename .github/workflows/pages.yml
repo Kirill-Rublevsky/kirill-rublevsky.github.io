@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir public
+          cp favicon.ico public/
           curl -fsS --retry 2 --max-time 15 "https://kirill-rublevsky.github.io/faceit.json?run=$GITHUB_RUN_ID" -o previous.json
           cd public
           curl -fsS --max-time 10 "https://kirill-rublevsky.github.io/steam.json?run=$GITHUB_RUN_ID" -o steam.json || echo '{}' > steam.json
