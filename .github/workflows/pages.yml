@@ -31,6 +31,13 @@ jobs:
             echo "::warning::Steam unavailable"
             curl -fsS --max-time 10 https://kirill-rublevsky.github.io/steam.json -o steam.json || echo '{}' > steam.json
           fi
+      - name: Public Telegram preview
+        working-directory: public
+        run: |
+          if ! python3 ../channel.py; then
+            echo '::warning::Telegram unavailable'
+            echo '{}' > channel.json
+          fi
       - name: Sync FACEIT
         env:
           FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
