@@ -1,3 +1,4 @@
+from guard import secure, validate
 import json, os, re, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -72,11 +73,13 @@ def main():
     if Path("previous.json").exists():
         old = json.loads(Path("previous.json").read_text(encoding="utf8"))
         if old.get("rounds") and old.get("stats"):
+            validate(old)
             data = old
     if KEY:
         try:
             candidate = update(json.loads(json.dumps(data)))
             json.dumps(candidate,allow_nan=False)
+            validate(candidate)
             data = candidate
             print("FACEIT sync OK")
         except Exception as exc:
@@ -89,7 +92,7 @@ def main():
     FILE.write_text(encode(data),encoding="utf8")
     page = page.replace(START+initial+END,START+encode(data["stats"])+END)
     page = page.replace("const rounds="+matches,"const rounds="+encode(data["rounds"]))
-    Path("public/index.html").write_text(page,encoding="utf8")
+    Path("public/index.html").write_text(secure(page),encoding="utf8")
 
 if __name__=="__main__":
     main()
