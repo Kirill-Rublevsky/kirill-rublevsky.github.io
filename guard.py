@@ -6,7 +6,7 @@ def secure(page):
     assert len(scripts)==3
     hashes = ' '.join("'sha256-"+base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()+"'" for s in scripts)
     policy = ("default-src 'none'; script-src "+hashes+"; script-src-attr 'none'; "
-              "img-src data: 'self'; style-src 'unsafe-inline'; font-src data:; media-src data:; "
+              "img-src data: 'self'; style-src 'unsafe-inline'; font-src data: 'self'; media-src data: 'self'; "
               "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; "
               "frame-src 'none'; worker-src 'none'; upgrade-insecure-requests")
     tag = '<meta http-equiv="Content-Security-Policy" content="'+policy+'">'

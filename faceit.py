@@ -1,3 +1,4 @@
+from bundle import split_assets
 from guard import secure, validate
 import json, os, re, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
@@ -92,7 +93,7 @@ def main():
     FILE.write_text(encode(data),encoding="utf8")
     page = page.replace(START+initial+END,START+encode(data["stats"])+END)
     page = page.replace("const rounds="+matches,"const rounds="+encode(data["rounds"]))
-    Path("public/index.html").write_text(secure(page),encoding="utf8")
+    Path("public/index.html").write_text(secure(split_assets(page)),encoding="utf8")
 
 if __name__=="__main__":
     main()
