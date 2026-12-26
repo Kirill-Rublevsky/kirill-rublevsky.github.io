@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir public
-          curl -fsS --retry 2 --max-time 15 "https://kirill-rublevsky.github.io/faceit.json?run=$GITHUB_RUN_ID" -o previous.json || rm -f previous.json
+          curl -fsS --retry 2 --max-time 15 "https://kirill-rublevsky.github.io/faceit.json?run=$GITHUB_RUN_ID" -o previous.json
           cd public
           if ! python3 ../steam.py; then
             echo "::warning::Steam unavailable"
